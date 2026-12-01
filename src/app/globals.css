@@ -1,26 +1,47 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --paper: #f3efe6;
+  --paper-deep: #e9e3d4;
+  --ink: #161513;
+  --muted: #7a7466;
+  --line: #d6cfbd;
+  --accent: #800020;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-paper: var(--paper);
+  --color-paper-deep: var(--paper-deep);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --font-sans: var(--font-display);
+  --font-mono: var(--font-data);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 6rem;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-display), system-ui, sans-serif;
+  font-weight: 500;
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--paper);
+}
+
+/* Header route stops: hollow until the plane has passed them. */
+.route-stop-dot {
+  transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+.route-stop[data-passed="1"] .route-stop-dot {
+  background: var(--accent);
+  border-color: var(--accent);
 }
