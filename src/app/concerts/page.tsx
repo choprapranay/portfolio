@@ -1,27 +1,29 @@
-import Link from "next/link";
-import ConcertGroup from "@/components/ConcertGroup";
+import ConcertRows from "@/components/ConcertRows";
+import Lineup from "@/components/Lineup";
+import { WRAP } from "@/components/wrap";
 import { concerts } from "@/data/content";
 
-export const metadata = {
-  title: "Concerts",
-  description: "Every concert Pranay Chopra has been to, plus what's coming up next.",
-  alternates: { canonical: "/concerts" },
-};
+export const metadata = { title: "Concerts" };
 
-export default function ConcertsPage() {
+export default function Concerts() {
   const upcoming = concerts.filter((c) => c.upcoming);
   const past = concerts.filter((c) => !c.upcoming);
   return (
-    <main className="mx-auto max-w-5xl px-6 py-12">
-      <Link href="/#concerts" className="font-mono text-xs uppercase tracking-widest text-muted hover:text-accent">
-        &larr; Back
-      </Link>
-      <div className="mb-8 mt-6 flex items-baseline justify-between gap-4">
-        <h1 className="text-5xl font-black tracking-tighter md:text-7xl">Concerts</h1>
-        <span className="font-mono text-xs uppercase tracking-widest text-muted">{past.length} attended</span>
+    <div className={`${WRAP} pt-32 pb-20 md:pt-40 md:pb-28`}>
+      <h1 className="name text-[clamp(3rem,11vw,9rem)]" style={{ mixBlendMode: "normal" }}>
+        Concerts
+      </h1>
+      <p className="mt-6 max-w-[44ch]">{past.length} shows so far, and what&apos;s coming next.</p>
+
+      <div className="mt-14 grid gap-12 md:grid-cols-12 md:gap-x-8">
+        <div className="md:col-span-5">
+          <Lineup concerts={concerts} />
+        </div>
+        <div className="md:col-span-7">
+          <ConcertRows title="Coming up" rows={upcoming} soon />
+          <ConcertRows title="Been there" rows={past} />
+        </div>
       </div>
-      <ConcertGroup label="Upcoming" rows={upcoming} />
-      <ConcertGroup label="Been there" rows={past} muted />
-    </main>
+    </div>
   );
 }

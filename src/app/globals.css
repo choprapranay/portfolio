@@ -1,47 +1,111 @@
 @import "tailwindcss";
 
-:root {
-  --paper: #f3efe6;
-  --paper-deep: #e9e3d4;
-  --ink: #161513;
-  --muted: #7a7466;
-  --line: #d6cfbd;
-  --accent: #800020;
-}
-
-@theme inline {
-  --color-paper: var(--paper);
-  --color-paper-deep: var(--paper-deep);
-  --color-ink: var(--ink);
-  --color-muted: var(--muted);
-  --color-line: var(--line);
-  --color-accent: var(--accent);
-  --font-sans: var(--font-display);
-  --font-mono: var(--font-data);
-}
-
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 6rem;
 }
 
 body {
+  --paper: #f5eeee;
+  --wash: #ebdfe0;
+  --maroon: #800020;
+  --accent: #ff6f9a;
+  --ink: #2b0a14;
+  --mute: #7a5560;
+  --rule: #dcc9cc;
+
   background: var(--paper);
   color: var(--ink);
-  font-family: var(--font-display), system-ui, sans-serif;
-  font-weight: 500;
+  font-family: var(--font-body), Georgia, serif;
+  font-size: 1.125rem;
+  line-height: 1.65;
+  min-height: 100vh;
 }
 
 ::selection {
   background: var(--accent);
-  color: var(--paper);
+  color: var(--ink);
 }
 
-/* Header route stops: hollow until the plane has passed them. */
-.route-stop-dot {
-  transition: background-color 0.3s ease, border-color 0.3s ease;
+.display {
+  font-family: var(--font-display), system-ui, sans-serif;
+  font-weight: 800;
+  font-stretch: 112%;
+  letter-spacing: -0.02em;
+  line-height: 1;
 }
-.route-stop[data-passed="1"] .route-stop-dot {
-  background: var(--accent);
-  border-color: var(--accent);
+.tight {
+  letter-spacing: -0.065em;
+}
+.ui {
+  font-family: var(--font-display), system-ui, sans-serif;
+  font-weight: 600;
+  font-stretch: 100%;
+  letter-spacing: 0;
+  line-height: 1.2;
+}
+
+.link {
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-decoration-thickness: 3px;
+  text-underline-offset: 0.2em;
+  transition: color 0.2s ease, text-decoration-color 0.2s ease;
+}
+.link:hover {
+  color: var(--maroon);
+  text-decoration-color: var(--maroon);
+}
+
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+.onaccent :focus-visible {
+  outline-color: var(--ink);
+}
+.onmaroon :focus-visible {
+  outline-color: var(--paper);
+}
+
+.name {
+  font-family: var(--font-display), system-ui, sans-serif;
+  font-weight: 900;
+  font-stretch: 125%;
+  letter-spacing: -0.07em;
+  line-height: 0.86;
+  color: var(--maroon);
+  mix-blend-mode: multiply;
+}
+.name span.ch {
+  display: inline-block;
+  animation: widen 1000ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  animation-delay: calc(var(--i) * 70ms + 120ms);
+}
+@keyframes widen {
+  from {
+    font-stretch: 62%;
+    opacity: 0;
+  }
+  to {
+    font-stretch: 125%;
+    opacity: 1;
+  }
+}
+
+.disc {
+  mix-blend-mode: multiply;
+  background:
+    radial-gradient(circle, var(--paper) 0 1.6%, var(--maroon) 1.6% 15%, transparent 15%),
+    repeating-radial-gradient(circle, var(--accent) 0 3px, #ff95b4 3px 6px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .name span.ch {
+    animation: none;
+  }
+  * {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
 }

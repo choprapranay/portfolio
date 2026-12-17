@@ -1,17 +1,21 @@
 import type { Metadata } from "next";
-import { Inter_Tight, JetBrains_Mono } from "next/font/google";
+import { Archivo, Newsreader } from "next/font/google";
 import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/data/site";
+import Nav from "@/components/Nav";
+import Footer from "@/components/Footer";
 import "./globals.css";
 
-const display = Inter_Tight({
+// Archivo's width axis is what the hero name animates; Newsreader is the book-serif body.
+const display = Archivo({
   variable: "--font-display",
   subsets: ["latin"],
-  weight: ["400", "500", "700", "800", "900"],
+  axes: ["wdth"],
+  display: "swap",
 });
-
-const data = JetBrains_Mono({
-  variable: "--font-data",
+const body = Newsreader({
+  variable: "--font-body",
   subsets: ["latin"],
+  display: "swap",
 });
 
 export const metadata: Metadata = {
@@ -39,8 +43,18 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${display.variable} ${data.variable} antialiased`}>
-      <body className="min-h-screen">{children}</body>
+    <html lang="en" className={`${display.variable} ${body.variable} antialiased`}>
+      <body className="min-h-screen">
+        <a
+          href="#main"
+          className="ui fixed left-4 top-4 z-[60] -translate-y-20 rounded-full bg-[var(--ink)] px-5 py-3 text-[var(--paper)] focus:translate-y-0"
+        >
+          Skip to content
+        </a>
+        <Nav />
+        <main id="main">{children}</main>
+        <Footer />
+      </body>
     </html>
   );
 }

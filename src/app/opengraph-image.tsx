@@ -14,12 +14,12 @@ export default function Image() {
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          background: "#f3efe6",
-          color: "#161513",
+          background: "#f5eeee",
+          color: "#2b0a14",
           padding: 80,
         }}
       >
-        <div style={{ fontSize: 30, letterSpacing: 6, color: "#7a7466", textTransform: "uppercase" }}>
+        <div style={{ fontSize: 30, letterSpacing: 6, color: "#7a5560", textTransform: "uppercase" }}>
           Data, DJ, Fintech, CS @ U of T
         </div>
         <div style={{ display: "flex", flexDirection: "column", fontSize: 180, fontWeight: 900, lineHeight: 0.9, letterSpacing: -8 }}>

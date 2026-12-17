@@ -1,4 +1,4 @@
-// PLACEHOLDER CONTENT: swap in your own details.
+import type { Shape } from "@/components/NanoSwarm";
 
 export const profile = {
   name: "Pranay Chopra",
@@ -6,29 +6,26 @@ export const profile = {
   links: [
     { label: "GitHub", href: "https://github.com/choprapranay" },
     { label: "LinkedIn", href: "https://www.linkedin.com/in/pranay-chopra/" },
-    // TODO: point at the real resume PDF (currently redirects to Google).
+    // TODO: insert updated resume 
     { label: "Resume", href: "https://www.google.com" },
   ],
-  about: [ // supports [text](url) links
+  about: [
     "Third-year CS student @ UofT, building with data.",
-    "I'm a data engineering intern at Picton Investments and part of the [Focus in Technology Leadership](https://www.technologyleadershipinitiative.com/program) program at U of T. Outside of work I love music, data, poker and finance, and I'm always looking to grow, learn and build.",
+    "I'm a data engineering intern at Picton Investments and part of the [Focus in Technology Leadership](https://www.technologyleadershipinitiative.com/program) program at U of T. Outside of work I love DJing, [attending concerts](/concerts), playing poker and decpihering financial markets, and I'm always looking to grow, learn and build.",
   ],
 };
 
 export type Concert = {
   artist: string;
-  upcoming?: boolean; // true = not happened yet
-  top?: boolean; // one of the all-time favourites shown on the home page
-  date?: string; // ISO yyyy-mm-dd, optional until known
+  upcoming?: boolean; 
+  top?: boolean; 
+  date?: string; 
   venue?: string;
   city?: string;
-  photo?: string; // path under /public, e.g. "/concerts/odesza.jpg"
-  video?: string; // optional clip: an .mp4 path/URL or a YouTube link
+  photo?: string; 
+  video?: string; 
 };
 
-// PLACEHOLDER photos (SVGs in /public/concerts). Dates, venues, photos and videos are still to come.
-// PLACEHOLDER top 3 (top: true) - swap in your real all-time favourites.
-// Listed in display order within Upcoming / Been there.
 export const concerts: Concert[] = [
   { artist: "The Weeknd", top: true, photo: "/concerts/weeknd.svg" },
   { artist: "AP", photo: "/concerts/ap.svg" },
@@ -54,43 +51,16 @@ export const concerts: Concert[] = [
   { artist: "Winyah", date: "2026-11-10" },
 ];
 
-export type Update = {
-  date: string; // ISO yyyy-mm-dd
-  text: string;
-  tag?: string; // short label, e.g. "Talk", "Work", "Music"
-  link?: { label: string; href: string };
-};
 
-// "Excited to share" feed. Add a new entry whenever there's news; the page sorts newest first.
-// PLACEHOLDER CONTENT: swap in your own.
-export const updates: Update[] = [
-  {
-    date: "2026-11-11",
-    text: "Attended back-to-back concerts; Winyah --> West 22nd",
-    tag: "Concerts",
-  },
-  {
-    date: "2026-11-10",
-    text: "Presented moonshot at ARIA",
-    tag: "Talk",
-  },
-  {
-    date: "2026-10-03",
-    text: "Performed my first live set!",
-    tag: "Music",
-    link: { label: "Watch", href: "https://www.google.com" },
-  },
-];
 
 export type Experience = {
   role: string;
   org: string;
   place: string;
   period: string;
-  blurb: string; // one line
+  blurb: string; 
 };
 
-// Most recent first. Keep each blurb to one line.
 export const experience: Experience[] = [
   {
     role: "Software Engineering Intern",
@@ -134,4 +104,19 @@ export const experience: Experience[] = [
     period: "Expected 2028",
     blurb: "Technology Leadership Initiative, Dean's List, and VP External of the CS Student Union.",
   },
+];
+
+export type Project = {
+  title: string;
+  blurb: string;
+  shape: Shape; 
+  href?: string;
+};
+
+
+export const projects: Project[] = [
+  { title: "Moonshot", blurb: "The moonshot I presented at ARIA.", shape: "bat" },
+  { title: "TVO", blurb: "Details coming soon.", shape: "tv" },
+  { title: "Outreach", blurb: "Details coming soon.", shape: "phone" },
+  { title: "Setify", blurb: "Details coming soon.", shape: "guitar" },
 ];

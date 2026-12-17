@@ -1,50 +1,61 @@
-import Ticker from "./Ticker";
+import Link from "next/link";
+import { WRAP } from "./wrap";
 
-// Renders [text](url) as a link.
+const linkCls = "link";
+
 function withLinks(text: string) {
   return text.split(/(\[[^\]]+\]\([^)]+\))/g).map((part, i) => {
     const m = part.match(/^\[([^\]]+)\]\(([^)]+)\)$/);
-    return m ? (
-      <a
-        key={i}
-        href={m[2]}
-        target="_blank"
-        rel="noreferrer"
-        className="underline decoration-accent decoration-2 underline-offset-4 transition-colors hover:text-accent"
-      >
+    if (!m) return part;
+    return m[2].startsWith("/") ? (
+      <Link key={i} href={m[2]} className={linkCls}>
+        {m[1]}
+      </Link>
+    ) : (
+      <a key={i} href={m[2]} target="_blank" rel="noreferrer" className={linkCls}>
         {m[1]}
       </a>
-    ) : (
-      part
     );
   });
 }
 
+function Letters({ word, from }: { word: string; from: number }) {
+  return (
+    <span aria-hidden className="block whitespace-nowrap">
+      {[...word].map((c, i) => (
+        <span key={i} className="ch" style={{ "--i": from + i } as React.CSSProperties}>
+          {c}
+        </span>
+      ))}
+    </span>
+  );
+}
+
 export default function Hero({ about }: { about: string[] }) {
   return (
-    <section id="top" className="mx-auto max-w-5xl px-6 pt-32 pb-0 md:pt-40">
-      <p className="font-mono text-xs uppercase tracking-widest text-muted">
-        Data, DJ, Fintech, CS @ U of T
-      </p>
-      <div className="mt-5 grid items-start gap-8 md:grid-cols-[1fr_20rem] md:gap-10">
-        <h1 className="text-[clamp(3.25rem,13vw,9.5rem)] font-black leading-[0.9] tracking-tighter">
-          Pranay
-          <br />
-          <span className="text-accent">Chopra.</span>
-        </h1>
+    <section className="relative isolate overflow-x-clip">
+      <div
+        aria-hidden
+        className="disc absolute -right-[12vw] top-24 -z-10 aspect-square w-[42vw] rounded-full md:-right-[6vw] md:top-28 md:w-[27rem]"
+      />
+      <div className={`${WRAP} pt-28 md:pt-36`}>
+      <h1 className="name text-[clamp(3.25rem,15.5vw,13rem)]" aria-label="Pranay Chopra">
+        <Letters word="Pranay" from={0} />
+        <Letters word="Chopra" from={6} />
+      </h1>
 
-        <div>
-          <div className="space-y-4 border-l-2 border-accent pl-5 leading-relaxed">
-            {about.map((p, i) => (
-              <p key={p} className={i === 0 ? "text-xl font-extrabold leading-snug" : "text-base"}>
-                {withLinks(p)}
-              </p>
+      <div className="mt-12 grid gap-8 md:mt-16 md:grid-cols-12 md:gap-x-8">
+        <div className="md:col-span-7 md:col-start-5">
+          <p className="display text-[clamp(1.5rem,2.6vw,2.125rem)] !leading-[1.15] text-[var(--ink)]" style={{ fontWeight: 700 }}>
+            {about[0]}
+          </p>
+          <div className="mt-5 max-w-[62ch] space-y-4">
+            {about.slice(1).map((p) => (
+              <p key={p}>{withLinks(p)}</p>
             ))}
           </div>
-          <div className="mt-6">
-            <Ticker />
-          </div>
         </div>
+      </div>
       </div>
     </section>
   );
