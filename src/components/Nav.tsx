@@ -9,7 +9,7 @@ const LINKS = [
 
 export default function Nav() {
   return (
-    <header className="fixed inset-x-3 top-3 z-50 mx-auto max-w-[68rem] md:top-4">
+    <header className="fixed inset-x-3 top-3 z-50 md:top-4">
       <nav
         aria-label="Main"
         className="flex items-center justify-between gap-2 rounded-full border border-[var(--rule)] bg-[var(--paper)]/90 py-1.5 pl-5 pr-2 backdrop-blur"

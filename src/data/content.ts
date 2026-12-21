@@ -10,9 +10,9 @@ export const profile = {
     { label: "Resume", href: "https://www.google.com" },
   ],
   about: [
-    "Third-year CS student @ UofT, building with data.",
-    "I'm a data engineering intern at Picton Investments and part of the [Focus in Technology Leadership](https://www.technologyleadershipinitiative.com/program) program at U of T. Outside of work I love DJing, [attending concerts](/concerts), playing poker and decpihering financial markets, and I'm always looking to grow, learn and build.",
-  ],
+    "Third-year CS student @ UofT, building with technology.",
+    "I'm an incoming software engineering intern at Shopify, a former data engineering intern at Picton Investments, and part of the [Focus in Technology Leadership](https://www.technologyleadershipinitiative.com/program) program at U of T. Outside of work, I love DJing, [going to concerts](/concerts), playing poker, and exploring financial markets. I'm always looking to learn and grow."
+    ,],
 };
 
 export type Concert = {
@@ -51,8 +51,6 @@ export const concerts: Concert[] = [
   { artist: "Winyah", date: "2026-11-10" },
 ];
 
-
-
 export type Experience = {
   role: string;
   org: string;
@@ -74,35 +72,35 @@ export const experience: Experience[] = [
     org: "Picton Investments",
     place: "Toronto, ON",
     period: "May 2026 – Dec 2026",
-    blurb: "Built the cloud ETL pipelines that feed a lakehouse, on Azure Data Factory and Databricks.",
+    blurb: "Built and shipped production ETL pipelines for teams across the business. Led development of a new third-party data integration.",
+  },
+  {
+    role: "VP External Relations",
+    org: "Computer Science Student Union",
+    place: "Toronto, ON",
+    period: "Sept 2025 – Present",
+    blurb: "Promoted from associate to VP. Led a revamp of our sponsorship structure and secured $10,000 in funding from partners including Metro, HyperX, Manulife, and HubSpot.",
   },
   {
     role: "Software Developer",
     org: "Riipen Level Up",
     place: "Remote",
     period: "Jan 2026 – Mar 2026",
-    blurb: "Shipped the backend for a B2B fintech admin dashboard MVP.",
-  },
-  {
-    role: "Software Developer",
-    org: "U of T Focus in Technology Leadership (BaiT)",
-    place: "Toronto, ON",
-    period: "Sept 2025 – Jan 2026",
-    blurb: "Built the API and data pipeline behind a baseball analytics app.",
+    blurb: "Shipped the backend for a B2B fintech admin dashboard MVP",
   },
   {
     role: "Software Developer",
     org: "Milton Pickleball Association",
     place: "Milton, ON",
     period: "Jun 2025 – Sept 2025",
-    blurb: "Automated their data entry, cutting it 80%, and the reporting helped win a $100K grant.",
+    blurb: "Rebuilt the website and booking system, and helped restructure the data systems, contributing to a successful $100K grant bid.",
   },
   {
     role: "BSc Computer Science",
     org: "University of Toronto",
     place: "Toronto, ON",
     period: "Expected 2028",
-    blurb: "Technology Leadership Initiative, Dean's List, and VP External of the CS Student Union.",
+    blurb: "Technology Leadership Initiative, Dean's List, and Book Award recipient.",
   },
 ];
 
@@ -115,8 +113,8 @@ export type Project = {
 
 
 export const projects: Project[] = [
-  { title: "Moonshot", blurb: "The moonshot I presented at ARIA.", shape: "bat" },
-  { title: "TVO", blurb: "Details coming soon.", shape: "tv" },
-  { title: "Outreach", blurb: "Details coming soon.", shape: "phone" },
-  { title: "Setify", blurb: "Details coming soon.", shape: "guitar" },
+  { title: "Moonshot", blurb: "Baseball analytics tool that pinpoints a batter's strongest hitting zones. Presented at ARIA.", shape: "bat" },
+  { title: "TVO", blurb: "Reworked TVO Mathify with reinforcement learning to keep students engaged with TVO's learning content.", shape: "tv" },
+  { title: "Outreach", blurb: "Hackathon project that uses voice LLMs to contact companies and uncover hiring opportunities.", shape: "phone" },
+  { title: "Setify", blurb: "Predicts the setlist for your next concert.", shape: "guitar" },
 ];

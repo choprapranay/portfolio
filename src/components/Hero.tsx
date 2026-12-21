@@ -36,14 +36,16 @@ export default function Hero({ about }: { about: string[] }) {
     <section className="relative isolate overflow-x-clip">
       <div
         aria-hidden
-        className="disc absolute -right-[12vw] top-24 -z-10 aspect-square w-[42vw] rounded-full md:-right-[6vw] md:top-28 md:w-[27rem]"
+        className="disc absolute -right-[12vw] top-24 -z-10 aspect-square w-[60vw] rounded-full md:-right-[8vw] md:top-24 md:w-[42rem]"
       />
-      <div className={`${WRAP} pt-28 md:pt-36`}>
-      <h1 className="name text-[clamp(3.25rem,15.5vw,13rem)]" aria-label="Pranay Chopra">
-        <Letters word="Pranay" from={0} />
-        <Letters word="Chopra" from={6} />
-      </h1>
+      <div className="w-full px-5 pt-28 md:px-8 md:pt-36">
+        <h1 className="name" aria-label="Pranay Chopra">
+          <Letters word="Pranay" from={0} />
+          <Letters word="Chopra" from={6} />
+        </h1>
+      </div>
 
+      <div className={WRAP}>
       <div className="mt-12 grid gap-8 md:mt-16 md:grid-cols-12 md:gap-x-8">
         <div className="md:col-span-7 md:col-start-5">
           <p className="display text-[clamp(1.5rem,2.6vw,2.125rem)] !leading-[1.15] text-[var(--ink)]" style={{ fontWeight: 700 }}>
