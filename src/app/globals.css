@@ -68,8 +68,11 @@ body {
   outline-color: var(--paper);
 }
 
+:root {
+  --name-size: clamp(3.25rem, min(22vw, 39.5vh), 40rem);
+}
 .name {
-  font-size: clamp(3.25rem, min(22vw, 39.5vh), 40rem);
+  font-size: var(--name-size);
   font-family: var(--font-display), system-ui, sans-serif;
   font-weight: 900;
   font-stretch: 125%;
@@ -95,6 +98,8 @@ body {
 }
 
 .disc {
+  /* stays within the band the two-line name occupies, so it never reaches the paragraph below */
+  width: min(60vw, 42rem, calc(var(--name-size) * 1.72 + 3rem));
   mix-blend-mode: multiply;
   background:
     radial-gradient(circle, var(--paper) 0 1.6%, var(--maroon) 1.6% 15%, transparent 15%),

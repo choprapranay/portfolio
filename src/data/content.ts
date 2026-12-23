@@ -113,8 +113,8 @@ export type Project = {
 
 
 export const projects: Project[] = [
-  { title: "Moonshot", blurb: "Baseball analytics tool that pinpoints a batter's strongest hitting zones. Presented at ARIA.", shape: "bat" },
+  { title: "Moonshot", href: "https://github.com/choprapranay/moonshot", blurb: "Baseball analytics tool that pinpoints a batter's strongest hitting zones. Presented at ARIA.", shape: "bat" },
   { title: "TVO", blurb: "Reworked TVO Mathify with reinforcement learning to keep students engaged with TVO's learning content.", shape: "tv" },
-  { title: "Outreach", blurb: "Hackathon project that uses voice LLMs to contact companies and uncover hiring opportunities.", shape: "phone" },
-  { title: "Setify", blurb: "Predicts the setlist for your next concert.", shape: "guitar" },
+  { title: "Outreach", href: "https://github.com/choprapranay/outreach", blurb: "Hackathon project that uses voice LLMs to contact companies and uncover hiring opportunities.", shape: "phone" },
+  { title: "Setify", href: "https://github.com/choprapranay/setify", blurb: "Predicts the setlist for your next concert.", shape: "guitar" },
 ];

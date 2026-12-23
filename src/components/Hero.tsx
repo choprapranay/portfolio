@@ -36,7 +36,7 @@ export default function Hero({ about }: { about: string[] }) {
     <section className="relative isolate overflow-x-clip">
       <div
         aria-hidden
-        className="disc absolute -right-[12vw] top-24 -z-10 aspect-square w-[60vw] rounded-full md:-right-[8vw] md:top-24 md:w-[42rem]"
+        className="disc absolute -right-[12vw] top-24 -z-10 aspect-square rounded-full md:-right-[8vw]"
       />
       <div className="w-full px-5 pt-28 md:px-8 md:pt-36">
         <h1 className="name" aria-label="Pranay Chopra">

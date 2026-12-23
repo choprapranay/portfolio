@@ -9,13 +9,13 @@ export default function Concerts() {
   const upcoming = concerts.filter((c) => c.upcoming);
   const past = concerts.filter((c) => !c.upcoming);
   return (
-    <div className={`${WRAP} pt-32 pb-20 md:pt-40 md:pb-28`}>
-      <h1 className="name text-[clamp(3rem,11vw,9rem)]" style={{ mixBlendMode: "normal" }}>
+    <div className={`${WRAP} pt-24 pb-20 md:pt-28 md:pb-28`}>
+      <h1 className="name !text-[clamp(2.5rem,min(13vw,20vh),9rem)]" style={{ mixBlendMode: "normal" }}>
         Concerts
       </h1>
-      <p className="mt-6 max-w-[44ch]">{past.length} shows so far, and what&apos;s coming next.</p>
+      <p className="mt-4 max-w-[44ch]">{past.length} shows so far, and what&apos;s coming next.</p>
 
-      <div className="mt-14 grid gap-12 md:grid-cols-12 md:gap-x-8">
+      <div className="mt-10 grid gap-12 md:grid-cols-12 md:gap-x-8">
         <div className="md:col-span-5">
           <Lineup concerts={concerts} />
         </div>

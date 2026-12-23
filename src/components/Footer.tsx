@@ -10,7 +10,7 @@ export default function Footer() {
           Let&apos;s talk
         </h2>
         <p className="mt-8 max-w-[34ch] text-xl">
-          Working on something with data, or want to talk music?{" "}
+          Working on something with technology, or want to talk music?{" "}
           <a href={`mailto:${profile.email}`} className="underline decoration-[var(--paper)]/70 decoration-[3px] underline-offset-[0.2em] hover:decoration-[var(--paper)]">
             Email me at {profile.email}
           </a>
